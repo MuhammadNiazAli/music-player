@@ -1,0 +1,66 @@
+{
+  "name": "music-player-pro",
+  "version": "1.0.0",
+  "description": "A professional desktop music player with auto music detection, visualizer, and equalizer",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder build --win --mac --linux",
+    "build:win": "electron-builder build --win",
+    "build:mac": "electron-builder build --mac",
+    "build:linux": "electron-builder build --linux",
+    "pack": "electron-builder --dir"
+  },
+  "keywords": ["music", "player", "electron", "desktop"],
+  "author": "Muhammad Niaz Ali",
+  "license": "MIT",
+  "dependencies": {
+    "music-metadata": "^7.13.4",
+    "node-id3": "^0.2.6",
+    "chokidar": "^3.5.3"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.musicplayerpro.app",
+    "productName": "Music Player Pro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main/**/*",
+      "modules/**/*",
+      "renderer/**/*",
+      "styles/**/*",
+      "preload/**/*",
+      "assets/**/*",
+      "index.html",
+      "package.json"
+    ],
+   "win": {
+  "target": "nsis",
+  "icon": "assets/icon.ico"
+},
+"mac": {
+  "target": "dmg",
+  "icon": "assets/icon.png"
+},
+"linux": {
+  "target": "AppImage",
+  "icon": "assets/icon.png"
+},
+"nsis": {
+  "oneClick": false,
+  "allowToChangeInstallationDirectory": true,
+  "installerIcon": "assets/icon.ico",
+  "uninstallerIcon": "assets/icon.ico",
+  "installerHeaderIcon": "assets/icon.ico",
+  "createDesktopShortcut": true,
+  "createStartMenuShortcut": true,
+  "shortcutName": "Music Player Pro"
+}
+}
+}

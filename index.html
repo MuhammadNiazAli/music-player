@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Music Player Pro</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Titlebar ── -->
+  <div id="titlebar">
+    <div class="tb-left">
+      <svg class="tb-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+      <span class="tb-appname">Music Player Pro</span>
+    </div>
+    <div class="tb-center" id="tb-now-playing"></div>
+    <div class="tb-btns">
+      <button class="tb-btn" id="btn-min" title="Minimize">
+        <svg viewBox="0 0 10 1" fill="currentColor"><rect width="10" height="1"/></svg>
+      </button>
+      <button class="tb-btn" id="btn-max" title="Maximize">
+        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><rect x="0.5" y="0.5" width="9" height="9"/></svg>
+      </button>
+      <button class="tb-btn close" id="btn-close" title="Close">
+        <svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.2">
+          <line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Main ── -->
+  <div id="main-content">
+
+    <!-- ── Sidebar ── -->
+    <nav id="sidebar">
+      <div class="sb-section">
+        <div class="sb-section-title">Menu</div>
+
+        <div class="nav-item active" data-view="nowplaying">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>
+          Now Playing
+        </div>
+        <div class="nav-item" data-view="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Library
+          <span class="nav-badge" id="lib-count">0</span>
+        </div>
+        <div class="nav-item" data-view="favorites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Favorites
+          <span class="nav-badge" id="fav-count">0</span>
+        </div>
+        <div class="nav-item" data-view="recent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          Recently Played
+        </div>
+        <div class="nav-item" data-view="queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Queue
+        </div>
+      </div>
+
+      <div class="sb-divider"></div>
+
+      <div class="sb-section">
+        <div class="sb-section-title">Playlists</div>
+        <div class="sb-playlists" id="sb-playlists"></div>
+      </div>
+
+      <div class="sb-footer">
+        <div class="nav-item" data-view="settings" style="margin-bottom:6px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </div>
+        <button class="new-pl-btn" id="btn-new-pl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Playlist
+        </button>
+      </div>
+    </nav>
+
+    <!-- ── Content ── -->
+    <div id="content">
+
+      <!-- NOW PLAYING -->
+      <div class="view active" id="view-nowplaying">
+        <div class="np-bg" id="np-bg"></div>
+        <div class="np-bg-overlay"></div>
+        <canvas id="viz-canvas"></canvas>
+
+        <div class="np-content">
+          <div class="art-wrap" id="art-wrap">
+            <div class="art-glow"></div>
+            <div class="art-ring"></div>
+            <img id="np-art" src="assets/default-cover.jpg" alt="Album Art"
+              onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22196%22 height=%22196%22><rect fill=%22%231a1a1a%22 width=%22196%22 height=%22196%22 rx=%2298%22/><text x=%2250%25%22 y=%2255%25%22 text-anchor=%22middle%22 fill=%22%237c6af7%22 font-size=%2280%22>♪</text></svg>'">
+          </div>
+
+          <div class="np-info">
+            <div id="np-title">No Track Playing</div>
+            <div id="np-artist">Select a song from your library</div>
+            <div id="np-album"></div>
+            <div class="np-badges" id="np-badges"></div>
+          </div>
+
+          <div class="np-actions">
+            <button class="np-act" id="np-fav-btn" title="Favorite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <button class="np-act" id="np-queue-btn" title="Add to Queue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+            <button class="np-act" id="np-eq-btn" title="Equalizer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            </button>
+            <button class="np-act" id="np-info-btn" title="Track Info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="viz-btns">
+          <button class="viz-btn active" data-viz="bars">Bars</button>
+          <button class="viz-btn" data-viz="wave">Wave</button>
+          <button class="viz-btn" data-viz="circle">Circle</button>
+          <button class="viz-btn" data-viz="particles">Particles</button>
+          <button class="viz-btn" data-viz="mirror">Mirror</button>
+        </div>
+      </div>
+
+      <!-- LIBRARY -->
+      <div class="view" id="view-library">
+        <div class="view-hdr">
+          <div class="view-title">Library</div>
+          <div class="search-box" id="lib-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-input" placeholder="Search tracks, artists, albums...">
+          </div>
+          <div class="view-actions">
+            <button class="btn btn-secondary" id="btn-add-files">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              Add Files
+            </button>
+            <button class="btn btn-primary" id="btn-add-folder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Add Folder
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-bar" id="stats-bar">
+          <div class="stat-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span class="stat-num" id="stat-tracks">0</span>
+            <span class="stat-lbl">Tracks</span>
+          </div>
+          <div class="stat-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="stat-num" id="stat-artists">0</span>
+            <span class="stat-lbl">Artists</span>
+          </div>
+          <div class="stat-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M9 9l12-2"/></svg>
+            <span class="stat-num" id="stat-albums">0</span>
+            <span class="stat-lbl">Albums</span>
+          </div>
+          <div class="stat-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            <span class="stat-num" id="stat-time">0m</span>
+            <span class="stat-lbl">Total Time</span>
+          </div>
+        </div>
+
+        <div class="tl-head">
+          <span>#</span><span>Title</span><span>Album</span><span>Genre</span><span>Duration</span><span>♡</span>
+        </div>
+        <div class="track-list-wrap" id="track-list">
+          <div class="empty-state" id="empty-lib">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <div class="empty-title">Your library is empty</div>
+            <div class="empty-desc">Add a folder or files — Music Player Pro will automatically detect all audio files.</div>
+            <button class="btn btn-primary" id="btn-add-folder-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Add Music Folder
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAVORITES -->
+      <div class="view" id="view-favorites">
+        <div class="view-hdr">
+          <div class="view-title">Favorites</div>
+          <div class="view-actions">
+            <button class="btn btn-primary" id="btn-play-favs">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              Play All
+            </button>
+          </div>
+        </div>
+        <div class="tl-head">
+          <span>#</span><span>Title</span><span>Album</span><span>Genre</span><span>Duration</span><span>♡</span>
+        </div>
+        <div class="track-list-wrap" id="favs-list">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <div class="empty-title">No favorites yet</div>
+            <div class="empty-desc">Click the heart icon on any track to add it here.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENTLY PLAYED -->
+      <div class="view" id="view-recent">
+        <div class="view-hdr">
+          <div class="view-title">Recently Played</div>
+          <div class="view-actions">
+            <button class="btn btn-secondary" id="btn-clear-recent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              Clear
+            </button>
+          </div>
+        </div>
+        <div class="tl-head">
+          <span>#</span><span>Title</span><span>Album</span><span>Genre</span><span>Duration</span><span>♡</span>
+        </div>
+        <div class="track-list-wrap" id="recent-list">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            <div class="empty-title">Nothing played yet</div>
+            <div class="empty-desc">Play some tracks and they'll show up here.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUEUE -->
+      <div class="view" id="view-queue">
+        <div class="view-hdr">
+          <div class="view-title">Up Next</div>
+          <div class="view-actions">
+            <button class="btn btn-secondary" id="btn-clear-queue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              Clear Queue
+            </button>
+          </div>
+        </div>
+        <div class="tl-head">
+          <span>#</span><span>Title</span><span>Album</span><span>Genre</span><span>Duration</span><span>♡</span>
+        </div>
+        <div class="track-list-wrap" id="queue-list">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg>
+            <div class="empty-title">Queue is empty</div>
+            <div class="empty-desc">Right-click any track to add it to the queue.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLAYLIST VIEW -->
+      <div class="view" id="view-playlist">
+        <div class="view-hdr">
+          <div class="view-title" id="pl-view-title">Playlist</div>
+          <div class="view-actions">
+            <button class="btn btn-primary" id="btn-play-pl">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              Play All
+            </button>
+            <button class="btn btn-ghost btn-icon-only" id="btn-del-pl" title="Delete Playlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tl-head">
+          <span>#</span><span>Title</span><span>Album</span><span>Genre</span><span>Duration</span><span>♡</span>
+        </div>
+        <div class="track-list-wrap" id="pl-list">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <div class="empty-title">Playlist is empty</div>
+            <div class="empty-desc">Right-click tracks in your library to add them here.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="view" id="view-settings">
+        <div class="view-hdr">
+          <div class="view-title">Settings</div>
+        </div>
+        <div class="settings-wrap">
+
+          <!-- About -->
+          <div class="about-hero">
+            <div class="about-hero-name">Music Player Pro</div>
+            <div class="about-dev">Developed by <span>Muhammad Niaz Ali</span></div>
+            <div class="about-row">
+              <div class="about-chip chip-v">v<span id="app-ver">1.0.0</span></div>
+              <div class="about-chip chip-e">Electron.js</div>
+              <div class="about-chip chip-e">Web Audio API</div>
+            </div>
+          </div>
+
+          <!-- Playback -->
+          <div class="settings-card">
+            <div class="settings-card-hdr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21"/></svg>
+              <span class="settings-card-hdr-title">Playback</span>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-left">
+                <div class="settings-row-lbl">Crossfade</div>
+                <div class="settings-row-desc">Smoothly blend between tracks</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="s-crossfade"><span class="toggle-bg"></span></label>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-left">
+                <div class="settings-row-lbl">Gapless Playback</div>
+                <div class="settings-row-desc">No silence between consecutive tracks</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="s-gapless" checked><span class="toggle-bg"></span></label>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-left">
+                <div class="settings-row-lbl">Auto-play on Startup</div>
+                <div class="settings-row-desc">Resume last played track when app opens</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="s-autoplay"><span class="toggle-bg"></span></label>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-left">
+                <div class="settings-row-lbl">Playback Speed</div>
+              </div>
+              <select class="settings-sel" id="s-speed">
+                <option value="0.5">0.5x</option>
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1x (Normal)</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Appearance -->
+          <div class="settings-card">
+            <div class="settings-card-hdr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+              <span class="settings-card-hdr-title">Visualizer</span>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-left"><div class="settings-row-lbl">Color Scheme</div></div>
+              <select class="settings-sel" id="s-viz-color">
+                <option value="neon">Neon Purple</option>
+                <option value="fire">Fire</option>
+                <option value="ocean">Ocean</option>
+                <option value="rainbow">Rainbow</option>
+                <option value="monochrome">Monochrome</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-left">
+                <div class="settings-row-lbl">Sensitivity</div>
+                <div class="settings-row-desc">How reactive the visualizer is to audio</div>
+              </div>
+              <select class="settings-sel" id="s-viz-sens">
+                <option value="0.8">Low</option>
+                <option value="1.5" selected>Medium</option>
+                <option value="2.5">High</option>
+                <option value="3.5">Very High</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-left">
+                <div class="settings-row-lbl">Show Visualizer</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="s-viz-on" checked><span class="toggle-bg"></span></label>
+            </div>
+          </div>
+
+          <!-- Library -->
+          <div class="settings-card">
+            <div class="settings-card-hdr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span class="settings-card-hdr-title">Library</span>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-left">
+                <div class="settings-row-lbl">Auto-scan on Startup</div>
+                <div class="settings-row-desc">Scan Music & Downloads on first launch</div>
+              </div>
+              <label class="toggle"><input type="checkbox" id="s-autoscan" checked><span class="toggle-bg"></span></label>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-left">
+                <div class="settings-row-lbl">Re-scan Music Folder</div>
+                <div class="settings-row-desc">Find new files added to your music folder</div>
+              </div>
+              <button class="btn btn-secondary" id="btn-rescan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,4 23,10 17,10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Re-scan
+              </button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-left">
+                <div class="settings-row-lbl">Clear Library</div>
+                <div class="settings-row-desc">Remove all tracks (cannot be undone)</div>
+              </div>
+              <button class="btn btn-secondary" id="btn-clear-lib" style="color:#f87171;border-color:rgba(248,113,113,0.3)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Keyboard Shortcuts -->
+          <div class="settings-card">
+            <div class="settings-card-hdr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001M8 12h.001M12 12h.001M16 12h.001M7 16h10"/></svg>
+              <span class="settings-card-hdr-title">Keyboard Shortcuts</span>
+            </div>
+            <div class="shortcut-table">
+              <div class="shortcut-row"><span class="shortcut-desc">Play / Pause</span><span class="shortcut-key">Space</span></div>
+              <div class="shortcut-row"><span class="shortcut-desc">Next Track</span><span class="shortcut-key">→</span></div>
+              <div class="shortcut-row"><span class="shortcut-desc">Previous Track</span><span class="shortcut-key">←</span></div>
+              <div class="shortcut-row"><span class="shortcut-desc">Volume Up</span><span class="shortcut-key">↑</span></div>
+              <div class="shortcut-row"><span class="shortcut-desc">Volume Down</span><span class="shortcut-key">↓</span></div>
+              <div class="shortcut-row"><span class="shortcut-desc">Mute / Unmute</span><span class="shortcut-key">M</span></div>
+              <div class="shortcut-row"><span class="shortcut-desc">Toggle Shuffle</span><span class="shortcut-key">S</span></div>
+              <div class="shortcut-row"><span class="shortcut-desc">Toggle Repeat</span><span class="shortcut-key">R</span></div>
+              <div class="shortcut-row"><span class="shortcut-desc">Search Library</span><span class="shortcut-key">Ctrl+F</span></div>
+              <div class="shortcut-row"><span class="shortcut-desc">Toggle Equalizer</span><span class="shortcut-key">E</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main-content -->
+
+  <!-- ── Player Bar ── -->
+  <div id="player-bar">
+
+    <!-- Left: Track Info -->
+    <div class="pb-left" id="pb-left">
+      <div class="pb-thumb-wrap">
+        <img id="pb-thumb" src="assets/default-cover.jpg" alt=""
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2252%22 height=%2252%22><rect fill=%22%231a1a1a%22 width=%2252%22 height=%2252%22 rx=%228%22/><text x=%2250%25%22 y=%2258%25%22 text-anchor=%22middle%22 fill=%22%237c6af7%22 font-size=%2226%22>♪</text></svg>'">
+        <div class="pb-ring"></div>
+      </div>
+      <div class="pb-meta">
+        <div id="pb-title">No Track Selected</div>
+        <div id="pb-artist">—</div>
+      </div>
+      <button class="pb-fav" id="pb-fav-btn" title="Favorite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+    </div>
+
+    <!-- Center: Controls -->
+    <div class="pb-center">
+      <div class="pb-btns">
+        <button class="cb cb-sm" id="btn-shuffle" title="Shuffle (S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16,3 21,3 21,8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21,16 21,21 16,21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        </button>
+        <button class="cb cb-md" id="btn-prev" title="Previous (←)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="19,20 9,12 19,4"/><rect x="5" y="4" width="2" height="16"/></svg>
+        </button>
+        <button class="cb cb-play" id="btn-play" title="Play/Pause (Space)">
+          <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+        </button>
+        <button class="cb cb-md" id="btn-next" title="Next (→)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,4 15,12 5,20"/><rect x="17" y="4" width="2" height="16"/></svg>
+        </button>
+        <button class="cb cb-sm" id="btn-repeat" title="Repeat (R)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17,1 21,5 17,9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7,23 3,19 7,15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+      </div>
+
+      <div class="pb-prog">
+        <span class="pb-time" id="t-cur">0:00</span>
+        <div class="prog-track" id="prog-track">
+          <div class="prog-fill" id="prog-fill" style="width:0%">
+            <div class="prog-thumb"></div>
+          </div>
+        </div>
+        <span class="pb-time r" id="t-tot">0:00</span>
+      </div>
+    </div>
+
+    <!-- Right: Volume + Extras -->
+    <div class="pb-right">
+      <div class="vol-row">
+        <button class="vol-icon-btn" id="btn-mute" title="Mute (M)">
+          <svg id="vol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <div class="vol-slider-wrap" id="vol-wrap">
+          <div class="vol-bg-track">
+            <div class="vol-fill-bar" id="vol-fill" style="width:80%"></div>
+          </div>
+          <div class="vol-thumb-dot" id="vol-knob" style="left:80%"></div>
+          <input type="range" class="vol-input" id="vol-slider" min="0" max="100" value="80">
+        </div>
+      </div>
+      <div class="pb-extra">
+        <button class="pb-extra-btn" id="btn-eq-toggle" title="Equalizer (E)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        </button>
+        <button class="pb-extra-btn" id="btn-mini" title="Now Playing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- ── EQ Panel ── -->
+<div id="eq-panel">
+  <div class="eq-hdr">
+    <svg style="width:16px;height:16px;color:var(--accent);flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+    <span class="eq-hdr-title">Equalizer</span>
+    <select class="eq-preset-sel" id="eq-preset"></select>
+    <button class="eq-reset-btn" id="eq-reset">Reset</button>
+    <button class="eq-close" id="eq-close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="eq-bands" id="eq-bands"></div>
+</div>
+
+<!-- ── Scan Overlay ── -->
+<div id="scan-overlay">
+  <div class="scan-modal">
+    <div class="scan-icon">🎵</div>
+    <div class="scan-title">Scanning Music Library</div>
+    <div class="scan-path" id="scan-path">Searching folders...</div>
+    <div class="scan-stats" id="scan-stats">0 files found</div>
+    <div class="scan-prog"><div class="scan-fill" id="scan-fill" style="width:0%"></div></div>
+    <div class="scan-file" id="scan-file"></div>
+  </div>
+</div>
+
+<!-- ── Toast ── -->
+<div id="toast-container"></div>
+
+<!-- ── Context Menu ── -->
+<div class="ctx-menu" id="ctx-menu">
+  <div class="ctx-item" id="ctx-play">
+    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+    Play
+  </div>
+  <div class="ctx-item" id="ctx-play-next">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,4 15,12 5,20"/><rect x="17" y="4" width="2" height="16"/></svg>
+    Play Next
+  </div>
+  <div class="ctx-item" id="ctx-add-queue">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/></svg>
+    Add to Queue
+  </div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item" id="ctx-fav">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span id="ctx-fav-txt">Add to Favorites</span>
+  </div>
+  <div class="ctx-item" id="ctx-add-pl">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+    Add to Playlist
+  </div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item danger" id="ctx-remove">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+    Remove from Library
+  </div>
+</div>
+
+<!-- ── New Playlist Dialog ── -->
+<div class="dialog-overlay" id="new-pl-dialog">
+  <div class="dialog-box">
+    <div class="dialog-title">New Playlist</div>
+    <input class="dialog-input" type="text" id="new-pl-name" placeholder="Enter playlist name...">
+    <div class="dialog-btns">
+      <button class="btn btn-secondary" id="btn-pl-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-pl-create">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="modules/PlayerEngine.js"></script>
+<script src="modules/PlaylistManager.js"></script>
+<script src="modules/FileScanner.js"></script>
+<script src="modules/Visualizer.js"></script>
+<script src="modules/Equalizer.js"></script>
+<script src="modules/KeyboardShortcuts.js"></script>
+<script src="renderer/renderer.js"></script>
+<script src="renderer/ui-handler.js"></script>
+<script src="renderer/notification.js"></script>
+
+</body>
+</html>
